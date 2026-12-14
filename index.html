@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Master Timeline (4,004 BCE – Present) | F.O.R.M.A.T. Blueprint</title>
+  <style>
+    :root {
+      --bg: #0f131a;
+      --panel: #171d28;
+      --card: #1e2635;
+      --text: #eef2f7;
+      --muted: #9aa7bd;
+      --accent: #e5b55e;
+      --zion: #5ec2a6;
+      --babylon: #e06c75;
+      --verify: #f0b429;
+      --border: #2c374b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--border);
+      background: #121720;
+    }
+    header h1 { margin: 0 0 0.35rem; font-size: 1.5rem; }
+    header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 1rem 2rem;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    select, input {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: calc(100vh - 140px);
+    }
+    aside {
+      border-right: 1px solid var(--border);
+      padding: 1rem;
+      background: #131822;
+    }
+    aside h2 { font-size: 0.9rem; text-transform: uppercase; color: var(--accent); margin-top: 0; }
+    .index-item {
+      padding: 0.55rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.4rem;
+      cursor: pointer;
+      font-size: 0.85rem;
+      border: 1px solid transparent;
+    }
+    .index-item:hover { background: var(--card); border-color: var(--border); }
+    main { padding: 1.5rem 2rem; }
+    .node-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+    .node-card:hover { border-color: var(--accent); }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem; font-size: 0.8rem; color: var(--muted); margin-bottom: 0.4rem; }
+    .badge {
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: #273247;
+      color: var(--text);
+    }
+    .badge.verify { background: rgba(240, 180, 41, 0.18); color: var(--verify); border: 1px solid var(--verify); }
+    .drawer {
+      position: fixed;
+      right: 0; top: 0; bottom: 0;
+      width: min(480px, 100vw);
+      background: #141a24;
+      border-left: 1px solid var(--border);
+      padding: 1.5rem;
+      overflow-y: auto;
+      display: none;
+      z-index: 20;
+    }
+    .drawer.open { display: block; }
+    .drawer-close {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+      float: right;
+    }
+    @media (max-width: 820px) {
+      .layout { grid-template-columns: 1fr; }
+      aside { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Master Chronological &amp; Prophetic Timeline (4,004 BCE – Present)</h1>
+    <p>F.O.R.M.A.T. Web Blueprint &bull; Synchronized with KJV Scripture, Wall Chart &amp; Reese Chronology</p>
+  </header>
+
+  <div class="controls">
+    <select id="wingFilter">
+      <option value="ALL">All Spans, Wings &amp; Pivots</option>
+      <option value="SPAN_1">1. Creation to Flood (1,656 Yrs)</option>
+      <option value="SPAN_2">2. Post-Flood to Abraham (292-Yr Bridge)</option>
+      <option value="SPAN_3">3. First 2,300-Yr Wing (Abraham to Calvary)</option>
+      <option value="SPAN_4">4. Center Pivot (30–70 AD)</option>
+      <option value="SPAN_5">5. Second 2,300-Yr Wing (33 AD / Calvary – Present &amp; End)</option>
+    </select>
+
+    <select id="tagFilter">
+      <option value="ALL">All Thematic Tags</option>
+      <option value="Christ-Manifest">Christ-Manifest</option>
+      <option value="Triple-Pantheon">Triple-Pantheon</option>
+      <option value="Son-of-Perdition">Son-of-Perdition</option>
+      <option value="Babylon-vs-Zion">Babylon-vs-Zion</option>
+      <option value="Judgment-of-Harlot">Judgment-of-Harlot</option>
+      <option value="Fall-of-Babylon">Fall-of-Babylon</option>
+      <option value="Sharp-Sickle-Harvest">Sharp-Sickle-Harvest</option>
+    </select>
+
+    <input id="searchBox" type="search" placeholder="Search dates, scriptures, rulers, proofs..." />
+  </div>
+
+  <div class="layout">
+    <aside>
+      <h2>Reese-Style Index</h2>
+      <div id="sidebarIndex"></div>
+    </aside>
+    <main id="timelineFeed"></main>
+  </div>
+
+  <div id="proofDrawer" class="drawer" aria-live="polite">
+    <button class="drawer-close" id="closeDrawer">Close</button>
+    <div id="drawerContent"></div>
+  </div>
+
+  <script>
+    const TIMELINE_DATA = [
+      {
+        id: "TL-001",
+        wing: "SPAN_1",
+        date: "4,004 BCE (Year 1 AM)",
+        title: "Sixth-Day Creation, Pattern of Sixes, Adam as Figure of Christ & Watchers",
+        summary: "Creation of humanity on the sixth day in God's image (Gen 1:26-27, KJV) and Adam as figure of Him to come (Rom 5:14, KJV), alongside Lucifer's pride (Isa 14:13-14, KJV), 200 Watchers on Mount Hermon, Nephilim, forbidden arts, Apkallu parallels, Enoch's judgment prophecy (Jude 1:14-15, KJV), and the Deluge (Gen 6-9; 1 Pet 3:20, KJV).",
+        kjv: ["Genesis 1:26-27, 31", "Genesis 5:24", "Genesis 6:1-13", "Genesis 7:6", "Genesis 8-9", "Isaiah 14:13-14", "Romans 5:14", "1 Peter 3:20", "Jude 1:6, 14-15", "Revelation 13:18"],
+        extraBiblical: ["Book of Jasher 1; 4:18; 7:24-25", "1 Enoch 1:2, 9; 6-8", "Dead Sea Scrolls 4Q201-212, 4Q530-532", "Apkallu / Uruk / Weld-Blundell Prism WB 444 / Atrahasis / Eridu Genesis / Gilgamesh"],
+        tags: ["Christ-Manifest", "Triple-Pantheon", "Babylon-vs-Zion"],
+        verify: ["Reconcile 2948 BC Noah birth vs. 2419 BC sons' birth and 2348 BC vs. 2319-2318 BC Flood dates; verify exact museum/excavation details."]
+      },
+      {
+        id: "TL-002",
+        wing: "SPAN_2",
+        date: "292-Year Post-Flood Bridge to Abraham",
+        title: "Nimrod, Tower of Babel, Triple Pantheons & Abraham / Melchizedek",
+        summary: "Post-Flood line (Gen 11:10-26, KJV), stolen garments of Adam and Nimrod in Shinar/Assyria (Gen 10:8-11; Jasher 7:23-41), Babel's counterfeit shem and 600,000 builders in three factions (Gen 11:1-9; Jasher 9:20-39), foundational triads, and Abraham's birth sign, idolatry confrontation, and blessing by Shem/Melchizedek (Gen 14:18-20; Josh 24:2, KJV).",
+        kjv: ["Genesis 10:8-11", "Genesis 11:1-26", "Genesis 14:18-20", "Joshua 24:2", "Daniel 2:44", "Revelation 22:16"],
+        extraBiblical: ["Book of Jasher 7-9, 11-12, 16:11-12", "Anu-Enlil-Ea / Sin-Shamash-Ishtar / Nimrod-Semiramis-Tammuz triads", "Tower of Jupiter Belus / Etemenanki tradition"],
+        tags: ["Christ-Manifest", "Triple-Pantheon", "Babylon-vs-Zion"],
+        verify: ["Reconcile 292-year span, Jasher's 60-year adjustment, and c. 2270 BC vs. c. 2008-2007 BC Babel/Abraham dates."]
+      },
+      {
+        id: "TL-003",
+        wing: "SPAN_3",
+        date: "First 2,300-Year Wing (Abraham to Calvary)",
+        title: "Covenant Line, Sinai Shema, Sixes Chain, Empires & Daniel's Visions",
+        summary: "Abram's call and covenant (Gen 12, 15, 17, KJV), Sarah/Hagar (Gal 4:21-31, KJV), Egypt/Goshen, Exodus (Ex 14:7, KJV), Sinai Shema (Deut 6:4, KJV), monarchy and sixes pattern (1 Sam 17:4-7; 2 Sam 21:20; 1 Kgs 10:14; Dan 3:1, KJV), Assyria, Babylon, Medo-Persia, Greece/Maccabees, Rome, and Daniel 2, 7, 8, 9.",
+        kjv: ["Genesis 12, 15, 17", "Exodus 14:7", "Deuteronomy 6:4", "1 Samuel 17:4-7", "2 Samuel 21:20", "1 Kings 10:14", "Daniel 2, 3:1, 7, 8, 9", "Galatians 4:21-31"],
+        extraBiblical: ["1-2 Maccabees", "Regional triads (Egypt, Canaan/Phoenicia, Carthage, Anatolia/Troy, Greece, Etruria, Rome, Medo-Persia, Celts)", "Wall Chart & Reese Chronological Bible"],
+        tags: ["Christ-Manifest", "Triple-Pantheon", "Babylon-vs-Zion"],
+        verify: ["Confirm exact c. 2270 BC start and 2,300-year wing math; reconcile Solomon's 666 talents with Deut 17:16-17."]
+      },
+      {
+        id: "TL-004",
+        wing: "SPAN_4",
+        date: "30 AD – 70 AD (Center Pivot)",
+        title: "Messiah Cut Off, Calvary Sacrifice Ended, 144,000 & 70 AD Destruction",
+        summary: "Messiah cut off in the midst of Daniel's 70th week (Dan 9:26-27, KJV), earthly sacrifices ended at Calvary (Heb 10:10, KJV), temple veil rent (Matt 27:51, KJV), 'We have no king but Caesar' (John 19:15, KJV), sixth-hour cross markers (Mark 15:25, 33-34; John 19:14, KJV), Pentecost, 144,000 firstfruits (Rev 14:1, KJV), and 70 AD destruction of Jerusalem and the Temple.",
+        kjv: ["Daniel 9:26-27", "Matthew 27:51", "Mark 15:25, 33-34", "John 19:14-15", "Acts 1-2, 10", "Hebrews 10:10", "Revelation 14:1"],
+        extraBiblical: ["70 AD Roman destruction of Jerusalem/Temple & Arch of Titus"],
+        tags: ["Christ-Manifest", "Babylon-vs-Zion"],
+        verify: ["Reconcile c. 30 AD crucifixion date with 33 AD wing note and alternative chronology dates."]
+      },
+      {
+        id: "TL-005",
+        wing: "SPAN_5",
+        date: "33 AD / Calvary to Second Advent, Sanctuary Cleansing & Present",
+        title: "Second 2,300-Year Wing: 1,260 / 1,290 / 1,335 Clocks, Son of Perdition & Fall of Babylon",
+        summary: "Constantine (312-330 AD), Nicaea (325 AD), Roman split (395 AD), Western fall (476 AD), three plucked-up horns (493, 534, 538 AD), 1,260-year period (538-1798 AD; Dan 7:25; Rev 12-13, KJV), rise of Islam (610 AD onward), Crusades, Inquisitions, Black Death (1347-1351 AD), Reformation, KJV (1611 AD), Newton (1728, 1733), 1,290/1,335 clocks (Dan 12:11-13, KJV), 1929 Lateran Treaty, 1948 Israel, 1965 Nostra Aetate, Son of Perdition (2 Thess 2:3-8, KJV), judgment of harlot & fall of Babylon (Rev 17-18, KJV), sharp sickle harvest (Rev 14:14-20, KJV), and New Jerusalem (Dan 8:14; Rev 21-22, KJV).",
+        kjv: ["Daniel 7:25", "Daniel 8:14", "Daniel 12:11-13", "2 Thessalonians 2:3-8", "Revelation 12-13", "Revelation 14:14-20", "Revelation 17-18", "Revelation 21-22"],
+        extraBiblical: ["Council of Nicaea (325 AD)", "1798 AD captivity of Pope Pius VI", "1929 Lateran Treaty, 1948 Israel, 1965 Nostra Aetate", "Isaac Newton (1728, 1733)"],
+        tags: ["Christ-Manifest", "Triple-Pantheon", "Son-of-Perdition", "Babylon-vs-Zion", "Judgment-of-Harlot", "Fall-of-Babylon", "Sharp-Sickle-Harvest"],
+        verify: ["Confirm 33 AD vs. c. 30 AD wing start and c. 2330 AD clock note; verify 382 AD Damasus I attribution and 2067 global harvest / three-center framing."]
+      }
+    ];
+
+    const wingFilter = document.getElementById("wingFilter");
+    const tagFilter = document.getElementById("tagFilter");
+    const searchBox = document.getElementById("searchBox");
+    const feed = document.getElementById("timelineFeed");
+    const sidebar = document.getElementById("sidebarIndex");
+    const drawer = document.getElementById("proofDrawer");
+    const drawerContent = document.getElementById("drawerContent");
+
+    function openDrawer(item) {
+      drawerContent.innerHTML = `
+        <div class="meta"><span>${item.id}</span><span>&bull;</span><span>${item.date}</span></div>
+        <h3>${item.title}</h3>
+        <p>${item.summary}</p>
+        <h4>KJV Scripture Chain</h4>
+        <ul>${item.kjv.map(r => `<li>${r}</li>`).join("")}</ul>
+        <h4>Extra-Biblical, Historical &amp; Proof Witnesses</h4>
+        <ul>${item.extraBiblical.map(r => `<li>${r}</li>`).join("")}</ul>
+        <h4>Thematic Tags</h4>
+        <div class="meta">${item.tags.map(t => `<span class="badge">${t}</span>`).join("")}</div>
+        <h4>[VERIFY] Flags</h4>
+        <ul>${item.verify.map(v => `<li>${v}</li>`).join("")}</ul>
+      `;
+      drawer.classList.add("open");
+    }
+
+    document.getElementById("closeDrawer").onclick = () => drawer.classList.remove("open");
+
+    function render() {
+      const w = wingFilter.value;
+      const t = tagFilter.value;
+      const q = searchBox.value.trim().toLowerCase();
+
+      const filtered = TIMELINE_DATA.filter(item => {
+        const matchW = w === "ALL" || item.wing === w;
+        const matchT = t === "ALL" || item.tags.includes(t);
+        const hay = JSON.stringify(item).toLowerCase();
+        const matchQ = !q || hay.includes(q);
+        return matchW && matchT && matchQ;
+      });
+
+      sidebar.innerHTML = filtered.map(item => `
+        <div class="index-item" data-id="${item.id}">
+          <strong>${item.date}</strong><br />
+          <span>${item.title}</span>
+        </div>
+      `).join("");
+
+      feed.innerHTML = filtered.map(item => `
+        <article class="node-card" data-id="${item.id}">
+          <div class="meta">
+            <strong>${item.date}</strong>
+            <span>&bull;</span>
+            <span>${item.id}</span>
+            ${item.verify.length ? `<span class="badge verify">[VERIFY: ${item.verify.length}]</span>` : ""}
+          </div>
+          <h3>${item.title}</h3>
+          <p>${item.summary}</p>
+          <div class="meta">
+            ${item.tags.map(tag => `<span class="badge">${tag}</span>`).join("")}
+          </div>
+        </article>
+      `).join("");
+
+      document.querySelectorAll("[data-id]").forEach(el => {
+        el.onclick = () => {
+          const found = TIMELINE_DATA.find(x => x.id === el.dataset.id);
+          if (found) openDrawer(found);
+        };
+      });
+    }
+
+    wingFilter.onchange = render;
+    tagFilter.onchange = render;
+    searchBox.oninput = render;
+    render();
+  </script>
+</body>
+</html>
