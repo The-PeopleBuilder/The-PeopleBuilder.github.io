@@ -1,62 +1,279 @@
-    <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Master Timeline (4,004 BCE – Present)</title>
+  <title>Master Horizontal Wall Chart (4,004 BCE – Present)</title>
   <style>
-    :root { --bg:#0f131a; --panel:#171d28; --card:#1e2635; --text:#eef2f7; --muted:#9aa7bd; --accent:#e5b55e; --zion:#5ec2a6; --verify:#f0b429; --border:#2c374b; }
+    :root {
+      --bg: #0c1017;
+      --panel: #151b26;
+      --card: #1c2433;
+      --card-hover: #242f42;
+      --text: #eef2f7;
+      --muted: #9aa7bd;
+      --accent: #e5b55e;
+      --zion: #5ec2a6;
+      --babylon: #e06c75;
+      --pivot: #61afef;
+      --border: #2c374b;
+    }
     * { box-sizing: border-box; }
-    body { margin:0; font-family:system-ui, sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
-    header { padding:1.25rem; border-bottom:1px solid var(--border); background:#121720; }
-    header h1 { margin:0 0 0.3rem; font-size:1.35rem; }
-    header p { margin:0; color:var(--muted); font-size:0.9rem; }
-    .controls { display:flex; flex-wrap:wrap; gap:0.6rem; padding:0.9rem 1.25rem; background:var(--panel); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:10; }
-    select, input { background:var(--card); color:var(--text); border:1px solid var(--border); padding:0.5rem; border-radius:6px; font-size:0.9rem; width:100%; max-width:340px; }
-    main { padding:1.25rem; max-width:900px; margin:0 auto; }
-    .node-card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:1rem; margin-bottom:1rem; cursor:pointer; }
-    .meta { display:flex; flex-wrap:wrap; gap:0.5rem; font-size:0.8rem; color:var(--muted); margin-bottom:0.4rem; }
-    .badge { padding:0.15rem 0.5rem; border-radius:999px; font-size:0.75rem; font-weight:600; background:#273247; color:var(--text); }
-    .drawer { position:fixed; inset:0; background:#141a24; padding:1.25rem; overflow-y:auto; display:none; z-index:20; }
-    .drawer.open { display:block; }
-    .drawer-close { background:var(--card); color:var(--text); border:1px solid var(--border); padding:0.5rem 0.9rem; border-radius:6px; cursor:pointer; float:right; font-weight:600; }
-    details.study-box { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:0.65rem 0.85rem; margin-bottom:0.6rem; }
-    details.study-box summary { cursor:pointer; font-weight:600; color:var(--accent); }
-    .study-body { margin-top:0.6rem; padding-top:0.6rem; border-top:1px solid var(--border); font-size:0.9rem; }
-    .study-label { font-size:0.75rem; text-transform:uppercase; color:var(--muted); font-weight:700; margin-top:0.5rem; }
-    .study-quote { margin:0.4rem 0; padding:0.5rem 0.75rem; border-left:3px solid var(--zion); background:rgba(94,194,166,0.08); font-style:italic; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+    header {
+      padding: 1rem 1.5rem;
+      background: #10151f;
+      border-bottom: 1px solid var(--border);
+    }
+    header h1 { margin: 0 0 0.25rem; font-size: 1.35rem; color: var(--accent); }
+    header p { margin: 0; color: var(--muted); font-size: 0.88rem; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      padding: 0.75rem 1.5rem;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+    }
+    .jump-btns { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .jump-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .jump-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .search-input {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      min-width: 240px;
+      margin-left: auto;
+    }
+    .legend {
+      display: flex;
+      gap: 1rem;
+      padding: 0.45rem 1.5rem;
+      background: #111620;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
+    .wall-viewport {
+      width: 100vw;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 1.25rem 1.5rem 2rem;
+      scroll-behavior: smooth;
+    }
+    .wall-canvas {
+      display: flex;
+      align-items: stretch;
+      min-width: max-content;
+      position: relative;
+      padding-bottom: 0.5rem;
+    }
+    .era-column {
+      display: flex;
+      flex-direction: column;
+      border-right: 2px dashed var(--border);
+      padding-right: 1.5rem;
+      margin-right: 1.5rem;
+    }
+    .era-column:last-child { border-right: none; margin-right: 0; }
+    .era-banner {
+      padding: 0.5rem 0.85rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 1rem;
+      border-left: 4px solid var(--accent);
+      background: #18202e;
+      color: var(--accent);
+    }
+    .era-banner.pivot { border-left-color: var(--pivot); color: var(--pivot); }
+    .era-banner.babylon { border-left-color: var(--babylon); color: var(--babylon); }
+    .nodes-row {
+      display: flex;
+      gap: 1.25rem;
+      align-items: stretch;
+    }
+    .node-col {
+      width: 310px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .track-slot {
+      min-height: 185px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .track-slot.bottom { justify-content: flex-start; }
+    .wall-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.8rem 0.95rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .wall-card:hover {
+      background: var(--card-hover);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .wall-card.zion-track { border-top: 3px solid var(--zion); }
+    .wall-card.babylon-track { border-bottom: 3px solid var(--babylon); }
+    .card-date { font-size: 0.76rem; font-weight: 700; color: var(--accent); margin-bottom: 0.25rem; }
+    .wall-card.babylon-track .card-date { color: var(--babylon); }
+    .wall-card.zion-track .card-date { color: var(--zion); }
+    .card-title { font-size: 0.95rem; font-weight: 700; margin: 0 0 0.35rem; color: var(--text); }
+    .card-desc { font-size: 0.8rem; color: var(--muted); margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .stem {
+      width: 2px;
+      height: 18px;
+      background: var(--border);
+      margin: 0 auto;
+    }
+    .stem.zion { background: var(--zion); }
+    .stem.babylon { background: var(--babylon); }
+    .spine-bar {
+      height: 8px;
+      background: linear-gradient(90deg, var(--zion), var(--accent), var(--babylon));
+      border-radius: 4px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .spine-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 3px solid var(--accent);
+    }
+    .drawer {
+      position: fixed;
+      top: 0; right: 0; bottom: 0;
+      width: min(560px, 100vw);
+      background: #121722;
+      border-left: 2px solid var(--accent);
+      padding: 1.25rem 1.5rem;
+      overflow-y: auto;
+      display: none;
+      z-index: 50;
+      box-shadow: -8px 0 30px rgba(0,0,0,0.65);
+    }
+    .drawer.open { display: block; }
+    .drawer-close {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      cursor: pointer;
+      float: right;
+      font-weight: 700;
+    }
+    details.study-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 0.85rem;
+      margin-bottom: 0.6rem;
+    }
+    details.study-box summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .study-body {
+      margin-top: 0.6rem;
+      padding-top: 0.6rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+    .study-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 0.5rem;
+    }
+    .study-quote {
+      margin: 0.35rem 0;
+      padding: 0.5rem 0.75rem;
+      border-left: 3px solid var(--zion);
+      background: rgba(94,194,166,0.08);
+      font-style: italic;
+    }
   </style>
 </head>
 <body>
   <header>
-    <h1>Master Chronological &amp; Prophetic Timeline (4,004 BCE – Present)</h1>
-    <p>F.O.R.M.A.T. Web Blueprint &bull; KJV Scripture, Wall Chart &amp; Reese Chronology</p>
+    <h1>Master Chronological &amp; Prophetic Wall Chart (4,004 BCE – Present)</h1>
+    <p>Swipe or scroll left-to-right across 6,000 years &bull; Tap any milestone node for KJV chains &amp; historical proofs</p>
   </header>
-  <div class="controls">
-    <select id="wingFilter">
-      <option value="ALL">All Spans, Wings &amp; Pivots</option>
-      <option value="SPAN_1">1. Creation to Flood (1,656 Yrs)</option>
-      <option value="SPAN_2">2. Post-Flood to Abraham (292-Yr Bridge)</option>
-      <option value="SPAN_3">3. First 2,300-Yr Wing (Abraham to Calvary)</option>
-      <option value="SPAN_4">4. Center Pivot (30–70 AD)</option>
-      <option value="SPAN_5">5. Second 2,300-Yr Wing (33 AD – Present)</option>
-    </select>
-    <input id="searchBox" type="search" placeholder="Search dates, scriptures, proofs..." />
+
+  <div class="toolbar">
+    <div class="jump-btns" id="jumpButtons"></div>
+    <input id="searchBox" class="search-input" type="search" placeholder="Filter milestones, rulers, KJV..." />
   </div>
-  <main id="timelineFeed"></main>
+
+  <div class="legend">
+    <span><i class="dot" style="background:var(--zion)"></i>Top Track: One God / Covenant / Zion Line</span>
+    <span><i class="dot" style="background:var(--babylon)"></i>Bottom Track: Triple Counterfeit / Babylon / Son of Perdition</span>
+  </div>
+
+  <div class="wall-viewport" id="wallViewport">
+    <div class="wall-canvas" id="wallCanvas"></div>
+  </div>
+
   <div id="proofDrawer" class="drawer">
-    <button class="drawer-close" id="closeDrawer">Close</button>
+    <button class="drawer-close" id="closeDrawer">Close &times;</button>
     <div id="drawerContent"></div>
   </div>
+
   <script src="data.js"></script>
   <script>
-    const feed = document.getElementById("timelineFeed");
+    const ERAS = [
+      { id: "SPAN_1", label: "1. Creation to Flood (1,656 Yrs)", style: "" },
+      { id: "SPAN_2", label: "2. Post-Flood to Abraham (292-Yr Bridge)", style: "" },
+      { id: "SPAN_3", label: "3. First 2,300-Yr Wing (Abraham to Calvary)", style: "" },
+      { id: "SPAN_4", label: "4. Center Pivot (30–70 AD)", style: "pivot" },
+      { id: "SPAN_5", label: "5. Second 2,300-Yr Wing (33 AD – Present & End)", style: "babylon" }
+    ];
+
+    const canvas = document.getElementById("wallCanvas");
+    const jumpContainer = document.getElementById("jumpButtons");
+    const searchBox = document.getElementById("searchBox");
     const drawer = document.getElementById("proofDrawer");
     const drawerContent = document.getElementById("drawerContent");
-    const wingFilter = document.getElementById("wingFilter");
-    const searchBox = document.getElementById("searchBox");
 
     function renderStudyList(items) {
+      if (!items || !items.length) return "<p style='color:#9aa7bd;font-size:0.85rem;'>No entries yet.</p>";
       return items.map(e => `
         <details class="study-box">
           <summary>${e.ref}</summary>
@@ -73,35 +290,69 @@
 
     function openDrawer(item) {
       drawerContent.innerHTML = `
-        <div class="meta"><span>${item.id}</span> &bull; <span>${item.date}</span></div>
-        <h2>${item.title}</h2>
-        <p>${item.summary}</p>
-        <h3>KJV Scripture Chain (Tap to Expand)</h3>
+        <div style="font-size:0.8rem;color:var(--accent);font-weight:700;">${item.id} &bull; ${item.date}</div>
+        <h2 style="margin:0.35rem 0 0.6rem;">${item.title}</h2>
+        <p style="color:var(--muted);font-size:0.9rem;">${item.summary}</p>
+        <h3 style="font-size:1rem;border-bottom:1px solid var(--border);padding-bottom:0.3rem;">KJV Scripture Chain (Tap to Expand)</h3>
         ${renderStudyList(item.kjv)}
-        <h3>Historical &amp; Proof Witnesses (Tap to Expand)</h3>
+        <h3 style="font-size:1rem;border-bottom:1px solid var(--border);padding-bottom:0.3rem;margin-top:1.25rem;">Historical &amp; Proof Witnesses (Tap to Expand)</h3>
         ${renderStudyList(item.extraBiblical)}`;
       drawer.classList.add("open");
     }
 
     document.getElementById("closeDrawer").onclick = () => drawer.classList.remove("open");
 
+    function buildCardHtml(item, trackClass) {
+      return `
+        <div class="wall-card ${trackClass}" data-id="${item.id}">
+          <div class="card-date">${item.date} &bull; ${item.id}</div>
+          <div class="card-title">${item.title}</div>
+          <p class="card-desc">${item.summary}</p>
+        </div>`;
+    }
+
     function render() {
-      const w = wingFilter.value;
       const q = searchBox.value.trim().toLowerCase();
-      const list = (window.TIMELINE_DATA || []).filter(item =>
-        (w === "ALL" || item.wing === w) && (!q || JSON.stringify(item).toLowerCase().includes(q))
+      const data = (window.TIMELINE_DATA || []).filter(item =>
+        !q || JSON.stringify(item).toLowerCase().includes(q)
       );
-      feed.innerHTML = list.map(item => `
-        <article class="node-card" data-id="${item.id}">
-          <div class="meta"><strong>${item.date}</strong> &bull; <span>${item.id}</span></div>
-          <h3>${item.title}</h3>
-          <p>${item.summary}</p>
-        </article>`).join("");
+
+      jumpContainer.innerHTML = ERAS.map(era =>
+        `<button class="jump-btn" onclick="document.getElementById('${era.id}').scrollIntoView({behavior:'smooth',inline:'start'})">${era.label.split('(')[0].trim()}</button>`
+      ).join("");
+
+      canvas.innerHTML = ERAS.map(era => {
+        const nodes = data.filter(d => d.wing === era.id);
+        if (!nodes.length) return "";
+        const colsHtml = nodes.map(item => {
+          const isBabylon = item.track === "BABYLON";
+          return `
+            <div class="node-col">
+              <div class="track-slot">
+                ${!isBabylon ? buildCardHtml(item, "zion-track") + '<div class="stem zion"></div>' : ""}
+              </div>
+              <div class="spine-bar"><div class="spine-dot"></div></div>
+              <div class="track-slot bottom">
+                ${isBabylon ? '<div class="stem babylon"></div>' + buildCardHtml(item, "babylon-track") : ""}
+              </div>
+            </div>`;
+        }).join("");
+
+        return `
+          <section class="era-column" id="${era.id}">
+            <div class="era-banner ${era.style}">${era.label}</div>
+            <div class="nodes-row">${colsHtml}</div>
+          </section>`;
+      }).join("");
+
       document.querySelectorAll("[data-id]").forEach(el => {
-        el.onclick = () => openDrawer(list.find(x => x.id === el.dataset.id));
+        el.onclick = () => {
+          const found = data.find(x => x.id === el.dataset.id);
+          if (found) openDrawer(found);
+        };
       });
     }
-    wingFilter.onchange = render;
+
     searchBox.oninput = render;
     render();
   </script>
